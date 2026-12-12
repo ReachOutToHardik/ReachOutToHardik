@@ -37,7 +37,7 @@ system design, properly · one dsa problem at a time · graduating 2027
 
 ### say hi
 
-joshi14hardik@gmail.com · [linkedin](https://linkedin.com/in/ReachOutToHardik)
+<a href="mailto:joshi14hardik@gmail.com"><img src="assets/say-hi-email.svg" height="72" alt="mail me: joshi14hardik@gmail.com" /></a>&nbsp;&nbsp;<a href="https://linkedin.com/in/ReachOutToHardik"><img src="assets/say-hi-linkedin.svg" height="72" alt="connect on linkedin" /></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ReachOutToHardik/ReachOutToHardik/output/snake-dark.svg" />
