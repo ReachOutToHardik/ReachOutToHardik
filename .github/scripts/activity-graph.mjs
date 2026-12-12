@@ -1,6 +1,6 @@
 // draws the last 31 days of contributions as an svg line graph.
 // runs in the snake workflow: node .github/scripts/activity-graph.mjs <user> <out.svg>
-// needs GITHUB_TOKEN in the environment. set MOCK=1 to draw random data locally.
+// uses GITHUB_TOKEN if set, otherwise reads the public contributions page. MOCK=1 draws random data.
 
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
@@ -17,6 +17,17 @@ async function fetchDays() {
       return { date: d.toISOString().slice(0, 10), count: Math.max(0, Math.round(Math.random() * 14 - 3)) };
     });
   }
+  if (process.env.GITHUB_TOKEN) {
+    try {
+      return (await fromGraphql()).slice(-DAYS);
+    } catch (err) {
+      console.log(`graphql didn't work (${err.message}), reading the public contributions page instead`);
+    }
+  }
+  return (await fromProfilePage()).slice(-DAYS);
+}
+
+async function fromGraphql() {
   const query = `query($login: String!) {
     user(login: $login) {
       contributionsCollection {
@@ -26,15 +37,33 @@ async function fetchDays() {
   }`;
   const res = await fetch("https://api.github.com/graphql", {
     method: "POST",
-    headers: { Authorization: `bearer ${process.env.GITHUB_TOKEN}`, "Content-Type": "application/json" },
+    headers: { Authorization: `bearer ${process.env.GITHUB_TOKEN}`, "Content-Type": "application/json", "User-Agent": "activity-graph" },
     body: JSON.stringify({ query, variables: { login: user } }),
   });
   const json = await res.json();
-  if (!res.ok || json.errors) throw new Error(JSON.stringify(json.errors ?? json));
-  const days = json.data.user.contributionsCollection.contributionCalendar.weeks
+  if (!res.ok || json.errors) throw new Error(JSON.stringify(json.errors ?? json).slice(0, 300));
+  return json.data.user.contributionsCollection.contributionCalendar.weeks
     .flatMap((w) => w.contributionDays)
     .map((d) => ({ date: d.date, count: d.contributionCount }));
-  return days.slice(-DAYS);
+}
+
+// the same calendar github shows on the profile, read from its html
+async function fromProfilePage() {
+  const res = await fetch(`https://github.com/users/${user}/contributions`, { headers: { "User-Agent": "activity-graph" } });
+  if (!res.ok) throw new Error(`contributions page returned ${res.status}`);
+  const html = await res.text();
+  const dateById = new Map();
+  for (const [td] of html.matchAll(/<td[^>]*class="ContributionCalendar-day"[^>]*>/g)) {
+    const id = td.match(/id="([^"]+)"/)?.[1], date = td.match(/data-date="([^"]+)"/)?.[1];
+    if (id && date) dateById.set(id, date);
+  }
+  const days = [];
+  for (const [, id, text] of html.matchAll(/<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]*)<\/tool-tip>/g)) {
+    const date = dateById.get(id);
+    if (date) days.push({ date, count: Number(text.match(/^(\d[\d,]*) contribution/)?.[1].replace(/,/g, "") ?? 0) });
+  }
+  if (!days.length) throw new Error("couldn't find the calendar on the contributions page");
+  return days.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 // monotone cubic curve through the points, so the line never dips below zero between days
