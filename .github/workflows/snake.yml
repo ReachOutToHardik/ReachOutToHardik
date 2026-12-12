@@ -14,12 +14,19 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/snake.svg?color_snake=#3b82c4&color_dots=#ebedf0,#c6dbef,#9ecae1,#6baed6,#3b82c4
             dist/snake-dark.svg?palette=github-dark&color_snake=#3b82c4&color_dots=#161b22,#0e3a5c,#1b5a8a,#2b72b0,#3b82c4
+
+      - name: draw activity graph
+        run: node .github/scripts/activity-graph.mjs ${{ github.repository_owner }} dist/activity.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:

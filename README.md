@@ -9,7 +9,7 @@ i'd rather understand why something works than copy the fix and move on.
 <br>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=ReachOutToHardik&bg_color=0d1117&color=c9d1d9&line=3b82c4&point=e6edf3&area=true&area_color=3b82c4&hide_border=true&custom_title=what%20my%20last%20month%20looked%20like" width="100%" alt="contribution graph" />
+  <img src="https://raw.githubusercontent.com/ReachOutToHardik/ReachOutToHardik/output/activity.svg" width="100%" alt="contribution graph" />
 </p>
 
 <p align="center">
@@ -21,29 +21,23 @@ i'd rather understand why something works than copy the fix and move on.
 
 ### some things i've made
 
-**[json-vision](https://github.com/ReachOutToHardik/json-vision)** · typescript
+**[json-vision](https://github.com/ReachOutToHardik/json-vision)** · typescript<br>
 paste in a json blob and look at it as a tree or a graph instead of scrolling through brackets. made it because i got tired of doing exactly that.
 
-**token bucket rate limiter** · java
+**token bucket rate limiter** · java<br>
 each user gets a bucket that refills based on how much time has passed, so there's no background thread ticking away. i wrote it because i wanted to actually understand locking instead of just reading about it.
 
-**prefaceme** · node, python
+**prefaceme** · node, python<br>
 reads a syllabus pdf unit by unit, writes a short summary of each unit, and puts a qr code linking to that summary back into the original pdf. teachers don't have to change anything about how they work. we presented it at IC-AI-4i-2025.
 
-**attendance system** · node, express, google sheets
+**attendance system** · node, express, google sheets<br>
 built for my college. multiple classes and sections, syncing live to a sheet. they ran it for three months without it going down.
 
 <br>
 
 ### what i write with
 
-```
-languages    typescript  javascript  java  python  c  sql
-frontend     react  next.js  tailwind
-backend      node  express  postgresql  mysql  drizzle  firebase
-cloud        aws  google cloud
-everyday     git  postman  figma  a terminal that's always open
-```
+<img src="assets/stack.svg" width="100%" alt="typescript, javascript, java, python, c, sql · react, next.js, tailwind · node, express, postgresql, mysql, drizzle, firebase · aws, google cloud · git, postman, figma" />
 
 <br>
 
