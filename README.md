@@ -1,57 +1,68 @@
-<div align="center">
-  <h1>Hi there 👋, I'm Hardik Joshi!</h1>
-</div>
+<h2>hey, i'm hardik</h2>
 
-- 🔭 I’m currently working on developing full-stack web applications for efficient attendance management and automating event processes.
-- 🌱 I’m currently expanding my knowledge in Generative AI and honing advanced full-stack development techniques.
-- ⚡ Fun fact: I thrive in hackathons and coding challenges, constantly pushing my problem-solving limits!
+i'm from jodhpur, the blue city, studying computer applications, and i spend most of the time i'm not in class writing code.
 
----
+i've ended up liking the parts of software that sound boring and turn out not to be: login flows, rate limits, what happens when two requests hit the same thing at once, what happens when someone closes the tab halfway through paying. most of what i build comes back to one question: will this still hold up when people use it in ways nobody planned for?
 
-## 💻 Tech Stack
+i'd rather understand why something works than copy the fix and move on.
 
-### Languages
-![Java](https://img.shields.io/badge/Java-007396?style=for-the-badge&logo=java&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![C/C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-
-### Frameworks & Libraries
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-
-### Developer Tools & Platforms
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![Render](https://img.shields.io/badge/Render-1B2F3D?style=for-the-badge&logoColor=white)
-![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visual-studio-code&logoColor=white)
-![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-000000?style=for-the-badge&logo=intellij-idea&logoColor=white)
-
----
-
-## 📊 GitHub Stats
-
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=ReachOutToHardik&show_icons=true&theme=tokyonight&hide_border=true" alt="Hardik Joshi GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ReachOutToHardik&layout=compact&theme=tokyonight&hide_border=true" alt="Hardik Joshi Top Languages" />
-</div>
-
----
-
-## 📫 Connect with Me
+<br>
 
 <p align="center">
-  <a href="https://linkedin.com/in/ReachOutToHardik" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
-  </a>
-  <a href="mailto:joshi14hardik@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email">
-  </a>
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=ReachOutToHardik&bg_color=0d1117&color=c9d1d9&line=3b82c4&point=e6edf3&area=true&area_color=3b82c4&hide_border=true&custom_title=what%20my%20last%20month%20looked%20like" width="100%" alt="contribution graph" />
 </p>
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=ReachOutToHardik&background=0d1117&border=0d1117&ring=3b82c4&fire=3b82c4&currStreakNum=e6edf3&sideNums=e6edf3&currStreakLabel=3b82c4&sideLabels=8b949e&dates=8b949e&hide_border=true" height="165" alt="streak" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ReachOutToHardik&layout=compact&langs_count=6&bg_color=0d1117&title_color=3b82c4&text_color=c9d1d9&hide_border=true&custom_title=what%20i%20write%20the%20most" height="165" alt="top languages" />
+</p>
+
+<br>
+
+### some things i've made
+
+**[json-vision](https://github.com/ReachOutToHardik/json-vision)** · typescript
+paste in a json blob and look at it as a tree or a graph instead of scrolling through brackets. made it because i got tired of doing exactly that.
+
+**token bucket rate limiter** · java
+each user gets a bucket that refills based on how much time has passed, so there's no background thread ticking away. i wrote it because i wanted to actually understand locking instead of just reading about it.
+
+**prefaceme** · node, python
+reads a syllabus pdf unit by unit, writes a short summary of each unit, and puts a qr code linking to that summary back into the original pdf. teachers don't have to change anything about how they work. we presented it at IC-AI-4i-2025.
+
+**attendance system** · node, express, google sheets
+built for my college. multiple classes and sections, syncing live to a sheet. they ran it for three months without it going down.
+
+<br>
+
+### what i write with
+
+```
+languages    typescript  javascript  java  python  c  sql
+frontend     react  next.js  tailwind
+backend      node  express  postgresql  mysql  drizzle  firebase
+cloud        aws  google cloud
+everyday     git  postman  figma  a terminal that's always open
+```
+
+<br>
+
+### lately
+
+- learning system design properly, not just the diagrams
+- getting better at data structures one problem at a time
+- finishing my degree (2027)
+
+<br>
+
+### say hi
+
+joshi14hardik@gmail.com · [linkedin](https://linkedin.com/in/ReachOutToHardik)
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ReachOutToHardik/ReachOutToHardik/output/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ReachOutToHardik/ReachOutToHardik/output/snake.svg" />
+  <img alt="snake eating my contributions" src="https://raw.githubusercontent.com/ReachOutToHardik/ReachOutToHardik/output/snake-dark.svg" width="100%" />
+</picture>
