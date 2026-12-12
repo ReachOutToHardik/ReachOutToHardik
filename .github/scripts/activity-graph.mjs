@@ -120,7 +120,13 @@ function render(days) {
   const xticks = days.map((d, i) => (i % 5 === 0 || i === days.length - 1)
     ? `<text x="${x(i).toFixed(1)}" y="${H - pad.bottom + 28}" text-anchor="middle" class="axis">${label(d.date)}</text>` : "").join("");
 
-  const dots = days.map((d, i) => `<circle cx="${pts[i].x.toFixed(1)}" cy="${pts[i].y.toFixed(1)}" r="${d.count ? 3.5 : 2.5}" fill="${d.count ? "#e6edf3" : "#30363d"}"><title>${d.date}: ${d.count}</title></circle>`).join("");
+  // dots pop in left to right just behind the line as it draws; the last day gets a pulsing ring
+  const dots = days.map((d, i) => `<circle cx="${pts[i].x.toFixed(1)}" cy="${pts[i].y.toFixed(1)}" r="${d.count ? 3.5 : 2.5}" fill="${d.count ? "#e6edf3" : "#30363d"}" class="dot" style="animation-delay:${(0.1 + (i / (days.length - 1)) * 2).toFixed(2)}s"><title>${d.date}: ${d.count}</title></circle>`).join("");
+  const last = pts[pts.length - 1];
+  const pulse = `<circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4" fill="none" stroke="#3b82c4" stroke-width="2" opacity="0">
+    <animate attributeName="r" values="4;16" dur="1.8s" begin="2.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0" dur="1.8s" begin="2.2s" repeatCount="indefinite"/>
+  </circle>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <style>
@@ -128,6 +134,13 @@ function render(days) {
     .title { fill: #3b82c4; font-size: 22px; font-weight: 600; }
     .sub { fill: #8b949e; font-size: 14px; }
     .axis { fill: #8b949e; font-size: 12px; }
+    .line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2s linear 0.2s forwards; }
+    .area { opacity: 0; animation: show 1.2s ease 1.2s forwards; }
+    .dot { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pop 0.4s ease-out forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes show { to { opacity: 1; } }
+    @keyframes pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .line, .area, .dot { animation: none; opacity: 1; stroke-dashoffset: 0; } }
   </style>
   <defs>
     <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
@@ -141,9 +154,10 @@ function render(days) {
   <g>
     ${grid}
   </g>
-  <path d="${area}" fill="url(#fill)"/>
-  <path d="${line}" fill="none" stroke="#3b82c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="${area}" fill="url(#fill)" class="area"/>
+  <path d="${line}" pathLength="1" class="line" fill="none" stroke="#3b82c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
   ${dots}
+  ${pulse}
   ${xticks}
 </svg>
 `;

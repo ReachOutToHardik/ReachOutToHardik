@@ -1,12 +1,6 @@
-<h2>hey, i'm hardik</h2>
+<img src="assets/header.svg" width="100%" alt="hey, i'm hardik. computer applications student from jodhpur, the blue city" />
 
-i'm from jodhpur, the blue city, studying computer applications, and i spend most of the time i'm not in class writing code.
-
-i've ended up liking the parts of software that sound boring and turn out not to be: login flows, rate limits, what happens when two requests hit the same thing at once, what happens when someone closes the tab halfway through paying. most of what i build comes back to one question: will this still hold up when people use it in ways nobody planned for?
-
-i'd rather understand why something works than copy the fix and move on.
-
-<br>
+i like the parts of software that sound boring and aren't: login flows, rate limits, two requests hitting the same row, a tab closed halfway through paying. i'd rather understand why it works than copy the fix.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ReachOutToHardik/ReachOutToHardik/output/activity.svg" width="100%" alt="contribution graph" />
@@ -17,43 +11,33 @@ i'd rather understand why something works than copy the fix and move on.
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ReachOutToHardik&layout=compact&langs_count=6&bg_color=0d1117&title_color=3b82c4&text_color=c9d1d9&hide_border=true&custom_title=what%20i%20write%20the%20most" height="165" alt="top languages" />
 </p>
 
-<br>
-
-### some things i've made
+### things i've made
 
 **[json-vision](https://github.com/ReachOutToHardik/json-vision)** · typescript<br>
-paste in a json blob and look at it as a tree or a graph instead of scrolling through brackets. made it because i got tired of doing exactly that.
+json as a tree or a graph, not a wall of brackets.
 
 **token bucket rate limiter** · java<br>
-each user gets a bucket that refills based on how much time has passed, so there's no background thread ticking away. i wrote it because i wanted to actually understand locking instead of just reading about it.
+buckets refill on read, no background thread. built it to actually get locking.
 
 **prefaceme** · node, python<br>
-reads a syllabus pdf unit by unit, writes a short summary of each unit, and puts a qr code linking to that summary back into the original pdf. teachers don't have to change anything about how they work. we presented it at IC-AI-4i-2025.
+summarises a syllabus unit by unit and stamps a qr code back into the pdf. presented at IC-AI-4i-2025.
 
 **attendance system** · node, express, google sheets<br>
-built for my college. multiple classes and sections, syncing live to a sheet. they ran it for three months without it going down.
-
-<br>
+ran my college's attendance for three months without going down.
 
 ### what i write with
 
-<img src="assets/stack.svg" width="100%" alt="typescript, javascript, java, python, c, sql · react, next.js, tailwind · node, express, postgresql, mysql, drizzle, firebase · aws, google cloud · git, postman, figma" />
-
-<br>
+<p align="center">
+  <img src="assets/stack.svg" width="100%" alt="typescript, javascript, java, python, c, react, next.js, tailwind, node, express, postgresql, mysql, firebase, aws, google cloud, git, postman, figma" />
+</p>
 
 ### lately
 
-- learning system design properly, not just the diagrams
-- getting better at data structures one problem at a time
-- finishing my degree (2027)
-
-<br>
+system design, properly · one dsa problem at a time · graduating 2027
 
 ### say hi
 
 joshi14hardik@gmail.com · [linkedin](https://linkedin.com/in/ReachOutToHardik)
-
-<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ReachOutToHardik/ReachOutToHardik/output/snake-dark.svg" />
