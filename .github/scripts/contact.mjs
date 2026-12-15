@@ -3,6 +3,7 @@
 //   node .github/scripts/contact.mjs   ->  assets/say-hi-email.svg, assets/say-hi-linkedin.svg
 
 import { writeFileSync, mkdirSync } from "node:fs";
+import { fontFaces, SANS, MONO } from "./lib.mjs";
 
 const W = 360, H = 72;
 
@@ -15,10 +16,10 @@ const icons = {
 function button({ file, kind, label, value, delay }) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-    .label { fill: #8b949e; font-size: 13px; letter-spacing: 0.5px; }
-    .value { fill: #e6edf3; font-size: 17px; font-weight: 600; }
-    .in { fill: #3b82c4; font-size: 22px; font-weight: 800; }
+    ${fontFaces("sans-600", "sans-700", "mono-400")}
+    .label { font-family: ${MONO}; fill: #8b949e; font-size: 12px; }
+    .value { font-family: ${SANS}; fill: #e6edf3; font-size: 17px; font-weight: 600; }
+    .in { font-family: ${SANS}; fill: #3b82c4; font-size: 22px; font-weight: 700; }
     .glow { opacity: 0.25; animation: breathe 3.2s ease-in-out ${delay}s infinite; }
     .sweep { transform: translateX(-140px); animation: sweep 4.8s ease-in-out ${delay + 0.6}s infinite; }
     .arrow { animation: nudge 1.6s ease-in-out ${delay}s infinite; }

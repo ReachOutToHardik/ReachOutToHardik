@@ -16,8 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: draw activity graph
-        run: node .github/scripts/activity-graph.mjs ${{ github.repository_owner }} dist/activity.svg
+      - name: draw activity graph and stats card
+        run: node .github/scripts/daily.mjs ${{ github.repository_owner }} dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -1,13 +1,15 @@
-// draws the animated header: jodhpur at night, blue houses whose windows light up,
-// the fort on the hill, a kite, and the name typing itself out.
+// draws the animated header: a city at night, houses whose windows light up,
+// a fort on the hill, a kite, and the name typing itself out.
 //   node .github/scripts/header.mjs   ->  assets/header.svg
 
 import { writeFileSync, mkdirSync } from "node:fs";
+import { fontFaces, SERIF, SANS, MONO } from "./lib.mjs";
 
 const W = 1200, H = 340;
-const NAME = "hey, i'm hardik";
-const NAME_W = 410; // forced text width so the typing wipe and caret line up
-const SUB = "computer applications student · jodhpur, the ";
+// widths measured from the embedded fonts, so the wipes and caret land exactly
+const HEY_W = 116;   // "hey, i'm" in inter 600 at 30px
+const NAME_W = 278;  // "hardik" in instrument serif italic at 110px
+const SUB = "computer applications · building things that ";
 
 // seeded random so the skyline is the same every time the script runs
 let seed = 14;
@@ -42,7 +44,7 @@ let x = -10;
 while (x < W) {
   const w = Math.round(r(36, 74));
   const overFort = x > 640;
-  const h = Math.round(overFort ? r(36, 70) : r(48, 104));
+  const h = Math.round(overFort ? r(36, 70) : x < 520 ? r(44, 86) : r(48, 104));
   const top = H - h;
   const c = blues[Math.floor(r(0, blues.length))];
   houses += `<rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${c}"/>`;
@@ -64,9 +66,21 @@ while (x < W) {
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-    .name { fill: #e6edf3; font-size: 58px; font-weight: 700; }
-    .sub { fill: #8b949e; font-size: 21px; opacity: 0; animation: fade 1s ease 1.9s forwards; }
+    ${fontFaces("serif-italic", "sans-600", "mono-400")}
+    .hey { font-family: ${SANS}; fill: #8b949e; font-size: 30px; font-weight: 600; }
+    .name { font-family: ${SERIF}; font-style: italic; fill: #e6edf3; font-size: 110px; }
+    .sub { font-family: ${MONO}; fill: #8b949e; font-size: 15px; opacity: 0; animation: fade 1s ease 2.4s forwards; }
+    .swoosh { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.9s ease-out 1.7s forwards; }
+    .wipe { transform-box: fill-box; transform-origin: 0 0; transform: scaleX(0); }
+    .wipe-hey { animation: wipe 0.6s linear 0.3s forwards; }
+    .wipe-name { animation: wipe 0.8s cubic-bezier(.4,0,.2,1) 0.95s forwards; }
+    .caret-hey { animation: caretHey 0.6s linear 0.3s forwards, gone 0s linear 0.95s forwards; }
+    .caret-name { opacity: 0; animation: blink 1.05s steps(1) 1.75s infinite; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes wipe { to { transform: scaleX(1); } }
+    @keyframes caretHey { to { transform: translateX(${HEY_W + 6}px); } }
+    @keyframes gone { to { opacity: 0; } }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
     .star { fill: #e6edf3; animation: twinkle ease-in-out infinite alternate; }
     .win { fill: #ffc86b; opacity: 0; animation: on 0.5s ease forwards; }
     .flick { animation: on 0.5s ease forwards, flick 3.2s steps(1) 7s infinite; }
@@ -78,7 +92,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
     @keyframes fade { to { opacity: 1; } }
     @keyframes sway { from { transform: translate(-6px, 4px) rotate(-5deg); } to { transform: translate(8px, -6px) rotate(6deg); } }
     @keyframes shoot { 0% { opacity: 0; transform: translate(0, 0); } 2% { opacity: 1; } 9% { opacity: 0; transform: translate(-260px, 110px); } 100% { opacity: 0; transform: translate(-260px, 110px); } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .win, .sub { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .win, .sub, .caret-name { opacity: 1; } .swoosh { stroke-dashoffset: 0; } .wipe { transform: none; } .caret-hey { opacity: 0; } }
   </style>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -98,9 +112,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="frame"><rect width="${W}" height="${H}" rx="12"/></clipPath>
-    <clipPath id="typing"><rect x="56" y="60" width="0" height="80">
-      <animate attributeName="width" from="0" to="${NAME_W + 10}" begin="0.3s" dur="1.5s" fill="freeze"/>
-    </rect></clipPath>
+    <clipPath id="typeHey"><rect x="58" y="50" width="${HEY_W + 8}" height="44" class="wipe wipe-hey"/></clipPath>
+    <clipPath id="typeName"><rect x="40" y="90" width="${NAME_W + 40}" height="120" class="wipe wipe-name"/></clipPath>
   </defs>
   <g clip-path="url(#frame)">
     <rect width="${W}" height="${H}" fill="url(#sky)"/>
@@ -121,12 +134,12 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
     </g>
     ${houses}
     ${windows}
-    <text x="60" y="122" class="name" textLength="${NAME_W}" lengthAdjust="spacing" clip-path="url(#typing)">${NAME.replace(/'/g, "&#39;")}</text>
-    <rect x="62" y="76" width="4" height="56" rx="2" fill="#3b82c4">
-      <animate attributeName="x" from="62" to="${60 + NAME_W + 8}" begin="0.3s" dur="1.5s" fill="freeze"/>
-      <animate attributeName="opacity" values="1;0;1" dur="1s" begin="1.8s" repeatCount="indefinite"/>
-    </rect>
-    <text x="62" y="166" class="sub">${SUB}<tspan fill="#3b82c4">blue city</tspan></text>
+    <text x="62" y="80" class="hey" clip-path="url(#typeHey)">hey, i&#39;m</text>
+    <text x="54" y="182" class="name" clip-path="url(#typeName)">hardik</text>
+    <path d="M70,204 C150,192 250,190 352,198" pathLength="1" class="swoosh" fill="none" stroke="#3b82c4" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="62" y="56" width="3" height="30" rx="1.5" fill="#3b82c4" class="caret-hey"/>
+    <rect x="${54 + NAME_W + 14}" y="104" width="4" height="84" rx="2" fill="#3b82c4" class="caret-name"/>
+    <text x="64" y="236" class="sub">${SUB}<tspan fill="#79b8ff">hold up</tspan></text>
   </g>
 </svg>
 `;
