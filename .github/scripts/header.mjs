@@ -1,4 +1,4 @@
-// draws the animated header: "// software developer" types out, the name appears, and a
+// draws the animated header: "software developer" types out, the name appears, and a
 // line under it keeps swapping what i build. behind it a grainy violet / blue / teal
 // gradient drifts around and the film grain flickers.
 //   node .github/scripts/header.mjs   ->  assets/header.svg
@@ -7,7 +7,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { fontFaces, SERIF, SANS, MONO, esc, textWidth } from "./lib.mjs";
 
 const W = 1200, H = 340;
-const TAG = "// software developer";
+const TAG = "software developer";
 const NAME = "hardik";
 const LEAD = "i build ";
 const ROLL = ["full-stack web apps", "apis that scale", "backends that hold up", "things people actually use"];
@@ -15,7 +15,7 @@ const STACK = "typescript · node · react · postgres · java";
 
 // sizes and positions; widths come from the embedded fonts so wipes and carets land exactly
 const X = 62;
-const TAG_Y = 96, TAG_SIZE = 16, TAG_W = textWidth(TAG, "mono-400", TAG_SIZE);
+const TAG_X = X + 22, TAG_Y = 98, TAG_SIZE = 28, TAG_W = textWidth(TAG, "sans-600", TAG_SIZE);
 const NAME_Y = 206, NAME_SIZE = 110, NAME_W = textWidth(NAME, "serif-italic", NAME_SIZE);
 const ROLL_Y = 270, LEAD_SIZE = 21, ROLL_SIZE = 28, LEAD_W = textWidth(LEAD, "sans-600", LEAD_SIZE);
 const STEP = 2.6, FIRST = 2.6; // seconds each phrase stays, and when the first one arrives
@@ -46,7 +46,9 @@ const roll = ROLL.map((w, i) => `<text x="${(X + LEAD_W).toFixed(1)}" y="${ROLL_
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <style>
     ${fontFaces("serif-italic", "sans-600", "mono-400")}
-    .tag { font-family: ${MONO}; font-size: ${TAG_SIZE}px; fill: #ffffff; fill-opacity: 0.82; }
+    .tag { font-family: ${SANS}; font-weight: 600; font-size: ${TAG_SIZE}px; fill: #ffffff; }
+    .live { fill: #3fb950; transform-box: fill-box; transform-origin: center; animation: beat 1.6s ease-in-out infinite; }
+    @keyframes beat { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.55; } }
     .name { font-family: ${SERIF}; font-style: italic; fill: #ffffff; font-size: ${NAME_SIZE}px; }
     .lead { font-family: ${SANS}; font-weight: 600; font-size: ${LEAD_SIZE}px; fill: #ffffff; fill-opacity: 0.8; opacity: 0; animation: fade 0.6s ease 2.2s forwards; }
     .roll { font-family: ${SERIF}; font-style: italic; font-size: ${ROLL_SIZE}px; fill: #ffffff; opacity: 0; animation: roll ${CYCLE}s cubic-bezier(.2,.8,.2,1) infinite; }
@@ -86,7 +88,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
       <feColorMatrix type="saturate" values="0"/>
     </filter>
     <clipPath id="frame"><rect width="${W}" height="${H}" rx="12"/></clipPath>
-    <clipPath id="typeTag"><rect x="${X - 2}" y="${TAG_Y - 18}" width="${(TAG_W + 4).toFixed(1)}" height="26" class="wipe wipe-tag"/></clipPath>
+    <clipPath id="typeTag"><rect x="${TAG_X - 2}" y="${TAG_Y - 26}" width="${(TAG_W + 4).toFixed(1)}" height="36" class="wipe wipe-tag"/></clipPath>
     <clipPath id="typeName"><rect x="${X - 22}" y="${NAME_Y - 92}" width="${(NAME_W + 40).toFixed(1)}" height="120" class="wipe wipe-name"/></clipPath>
     <clipPath id="rollbox"><rect x="${X}" y="${ROLL_Y - 32}" width="700" height="44"/></clipPath>
   </defs>
@@ -97,8 +99,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
     <rect width="${W}" height="${H}" fill="url(#vignette)"/>
     <rect x="-40" y="-40" width="${W + 80}" height="${H + 80}" filter="url(#grainf)" opacity="0.55" class="grain"/>
 
-    <text x="${X}" y="${TAG_Y}" class="tag" clip-path="url(#typeTag)">${esc(TAG)}</text>
-    <rect x="${X}" y="${TAG_Y - 15}" width="9" height="19" fill="#ffffff" fill-opacity="0.85" class="caret-tag"/>
+    <circle cx="${X + 6}" cy="${TAG_Y - 9}" r="5.5" class="live"/>
+    <text x="${TAG_X}" y="${TAG_Y}" class="tag" clip-path="url(#typeTag)">${esc(TAG)}</text>
+    <rect x="${TAG_X}" y="${TAG_Y - 24}" width="3" height="30" rx="1.5" fill="#ffffff" class="caret-tag"/>
     <text x="${X - 8}" y="${NAME_Y}" class="name" clip-path="url(#typeName)">${NAME}</text>
     <rect x="${(X - 8 + NAME_W + 14).toFixed(1)}" y="${NAME_Y - 78}" width="4" height="84" rx="2" fill="#ffffff" class="caret-name"/>
     <path d="M${X + 8},${NAME_Y + 22} C${X + 88},${NAME_Y + 10} ${X + 188},${NAME_Y + 8} ${(X + NAME_W).toFixed(0)},${NAME_Y + 16}" pathLength="1" class="swoosh" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3.5" stroke-linecap="round"/>
