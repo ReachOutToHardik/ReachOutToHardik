@@ -1,4 +1,4 @@
-<img src="assets/header.svg" width="100%" alt="hey, i'm hardik. computer applications student, building things that hold up" />
+<img src="assets/header.svg" width="100%" alt="hardik, software developer. i build full-stack web apps, apis that scale, backends that hold up" />
 
 i like the parts of software that sound boring and aren't: login flows, rate limits, two requests hitting the same row, a tab closed halfway through paying. i'd rather understand why it works than copy the fix.
 
