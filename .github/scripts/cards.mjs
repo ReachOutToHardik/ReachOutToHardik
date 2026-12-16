@@ -12,10 +12,11 @@ const REDUCED = `@media (prefers-reduced-motion: reduce) { * { animation: none !
 // ---------- section headings ----------
 
 const headings = [
-  ["made", "01", "things i've made"],
-  ["stack", "02", "what i write with"],
-  ["lately", "03", "lately"],
-  ["hi", "04", "say hi"],
+  ["building", "01", "now building"],
+  ["made", "02", "things i've made"],
+  ["stack", "03", "what i write with"],
+  ["lately", "04", "lately"],
+  ["hi", "05", "say hi"],
 ];
 for (const [file, num, title] of headings) {
   const W = 1200, H = 72;

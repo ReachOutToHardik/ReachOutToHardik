@@ -16,7 +16,7 @@
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .hide { opacity: 1 !important; } .draw { stroke-dashoffset: 0 !important; } }
   </style>
   <g class="hide rise">
-    <text x="4" y="46" class="num">03</text>
+    <text x="4" y="46" class="num">04</text>
     <text x="46" y="50" class="title">lately</text>
   </g>
   <line x1="147.7" x2="1190" y1="40" y2="40" stroke="#21262d" stroke-width="1.5" pathLength="1" class="draw"/>
